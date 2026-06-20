@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI YouTube · Гайд по инструментам</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f;
+  --surface: #181818;
+  --surface2: #222;
+  --border: #2a2a2a;
+  --text: #e8e4dc;
+  --muted: #888;
+  --faint: #444;
+  --gold: #d4a843;
+  --gold-dim: rgba(212,168,67,0.12);
+  --green: #4caf82;
+  --green-dim: rgba(76,175,130,0.12);
+  --blue: #5b9cf6;
+  --blue-dim: rgba(91,156,246,0.12);
+  --red: #e06060;
+  --red-dim: rgba(224,96,96,0.1);
+  --purple: #a882f5;
+  --purple-dim: rgba(168,130,245,0.12);
+  --r: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* NAV */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav::-webkit-scrollbar { height: 2px; }
+.nav::-webkit-scrollbar-track { background: var(--border); }
+.nav::-webkit-scrollbar-thumb { background: var(--gold); }
+.nav-btn {
+  padding: 14px 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: color 0.2s;
+  letter-spacing: 0.03em;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* HEADER */
+.header {
+  padding: 48px 32px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.header h1 { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.header p { color: var(--muted); font-size: 13px; max-width: 480px; }
+
+/* CONTENT */
+.content { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+.sec { display: none; }
+.sec.active { display: block; }
+
+/* SECTION HEADING */
+.sec-h { font-size: 18px; font-weight: 600; margin: 36px 0 6px; color: var(--text); }
+.sec-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; font-family: 'IBM Plex Mono', monospace; }
+
+/* CALLOUT */
+.callout {
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-left: 3px solid;
+}
+.callout-gold { background: var(--gold-dim); border-color: var(--gold); }
+.callout-green { background: var(--green-dim); border-color: var(--green); }
+.callout-blue { background: var(--blue-dim); border-color: var(--blue); }
+.callout-red { background: var(--red-dim); border-color: var(--red); }
+.callout strong { font-weight: 600; color: var(--text); }
+
+/* TOOL GRID */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.tool-card:hover { border-color: var(--faint); }
+.tool-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+.tool-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.tool-cat {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.cat-ai { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(168,130,245,0.2); }
+.cat-content { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,168,67,0.2); }
+.cat-auto { background: var(--green-dim); color: var(--green); border: 1px solid rgba(76,175,130,0.2); }
+.cat-free { background: var(--green-dim); color: var(--green); border: 1px solid rgba(76,175,130,0.2); }
+.cat-paid { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,96,96,0.2); }
+.tool-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tool-price { font-size: 11px; color: var(--faint); margin-top: 6px; font-family: 'IBM Plex Mono', monospace; }
+.tool-tip { font-size: 11px; color: var(--gold); margin-top: 6px; font-family: 'IBM Plex Mono', monospace; }
+
+/* STEP ROW */
+.step { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-n {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; flex-shrink: 0;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.n-gold { background: var(--gold-dim); color: var(--gold); }
+.n-green { background: var(--green-dim); color: var(--green); }
+.n-blue { background: var(--blue-dim); color: var(--blue); }
+.step-text { font-size: 13px; color: var(--text); }
+.step-text em { color: var(--muted); font-style: normal; font-size: 12px; display: block; margin-top: 2px; }
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 20px; }
+.tbl th {
+  background: var(--surface2);
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.tbl td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl td:first-child { color: var(--gold); font-weight: 600; font-family: 'IBM Plex Mono', monospace; }
+
+/* CODE BLOCK */
+.code-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--green);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+/* DIVIDER */
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* GRID 2 */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+@media(max-width:600px) { .g2 { grid-template-columns: 1fr; } }
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; }
+.box h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; font-family: 'IBM Plex Mono', monospace; }
+.box ul { list-style: none; padding: 0; }
+.box ul li { font-size: 12.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--border); }
+.box ul li:last-child { border-bottom: none; }
+.box ul li::before { content: '→ '; color: var(--gold); }
+
+.hl-g { color: var(--green); }
+.hl-a { color: var(--gold); }
+.hl-b { color: var(--blue); }
+.hl-r { color: var(--red); }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 24px; margin-bottom: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--border); }
+.tl-item { position: relative; padding: 0 0 20px 20px; }
+.tl-item::before { content: ''; position: absolute; left: -5px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid var(--bg); }
+.tl-time { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); margin-bottom: 2px; }
+.tl-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.tl-desc { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('start',this)">01 · Старт</button>
+  <button class="nav-btn" onclick="show('tools',this)">02 · 6 инструментов</button>
+  <button class="nav-btn" onclick="show('plan',this)">03 · План запуска</button>
+  <button class="nav-btn" onclick="show('prompts',this)">04 · Промпты</button>
+  <button class="nav-btn" onclick="show('monetize',this)">05 · Монетизация</button>
+</nav>
+
+<div class="header">
+  <div class="tag">the ai guide · alex · youtube канал с ai · 2026</div>
+  <h1>AI YouTube — полный гайд</h1>
+  <p>6 инструментов. Канал без съёмки. Пара часов в неделю.</p>
+</div>
+
+<div class="content">
+
+<!-- ======= 01 СТАРТ ======= -->
+<div class="sec active" id="start">
+
+  <div class="callout callout-gold">
+    <strong>Главный инсайт:</strong> YouTube канал больше не требует камеры, света и монтажёра. Нужен только AI и 2-3 часа в неделю. Этот гайд показывает как именно.
+  </div>
+
+  <div class="sec-h">Что такое AI YouTube канал</div>
+  <div class="sec-sub">весь процесс от идеи до публикации</div>
+
+  <div class="g2">
+    <div class="box">
+      <h4>Было (без AI)</h4>
+      <ul>
+        <li>Камера, свет, микрофон</li>
+        <li>Монтажёр или часы в Premiere</li>
+        <li>Копирайтер для сценариев</li>
+        <li>4-8 часов на один ролик</li>
+        <li>Бюджет от 30 000 ₽/мес</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Стало (с AI)</h4>
+      <ul>
+        <li>AI аватар вместо съёмки</li>
+        <li>Claude пишет сценарий за 20 мин</li>
+        <li>ElevenLabs озвучивает текст</li>
+        <li>CapCut монтирует за час</li>
+        <li>Бюджет от 0 ₽ (бесплатные тарифы)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-h">Стек за 5 минут</div>
+
+  <table class="tbl">
+    <thead><tr><th>Задача</th><th>Инструмент</th><th>Цена</th><th>Время</th></tr></thead>
+    <tbody>
+      <tr><td>Сценарий</td><td>Claude</td><td>Бесплатно</td><td>20 мин</td></tr>
+      <tr><td>Аватар</td><td>Grok</td><td>Бесплатно</td><td>5 мин</td></tr>
+      <tr><td>Озвучка</td><td>ElevenLabs</td><td>Бесплатно / $5</td><td>2 мин</td></tr>
+      <tr><td>Картинки</td><td>ChatGPT</td><td>Бесплатно / $20</td><td>30 мин</td></tr>
+      <tr><td>Монтаж</td><td>CapCut</td><td>Бесплатно</td><td>60 мин</td></tr>
+      <tr><td>Автопостинг</td><td>Metricool</td><td>Бесплатно</td><td>5 мин</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-green">
+    <strong>Итого:</strong> первый ролик можно сделать бесплатно за 2 часа. Дальше — быстрее, дешевле, лучше.
+  </div>
+
+  <div class="sec-h">Формула одного ролика</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">Шаг 1 · 20 мин</div>
+      <div class="tl-title">Сценарий в Claude</div>
+      <div class="tl-desc">Даёшь тему — получаешь готовый скрипт на 60 сек с хуком, сутью и CTA</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 2 · 5 мин</div>
+      <div class="tl-title">Аватар в Grok</div>
+      <div class="tl-desc">Загружаешь фото + промпт → получаешь 10 сек видео с говорящим аватаром</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 3 · 2 мин</div>
+      <div class="tl-title">Озвучка в ElevenLabs</div>
+      <div class="tl-desc">Вставляешь текст → выбираешь голос → скачиваешь MP3</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 4 · 30 мин</div>
+      <div class="tl-title">Картинки в ChatGPT</div>
+      <div class="tl-desc">Генерируешь 5-10 иллюстраций в одном стиле для B-roll</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 5 · 60 мин</div>
+      <div class="tl-title">Монтаж в CapCut</div>
+      <div class="tl-desc">Аватар + озвучка + картинки + субтитры + музыка → экспорт 1080p</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 6 · 5 мин</div>
+      <div class="tl-title">Публикация через Metricool</div>
+      <div class="tl-desc">Загружаешь ролик → ставишь расписание → публикуется само</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= 02 ИНСТРУМЕНТЫ ======= -->
+<div class="sec" id="tools">
+
+  <div class="callout callout-blue">
+    Все 6 инструментов работают на бесплатных тарифах. <span class="hl-a">★★★</span> — начинай с них.
+  </div>
+
+  <div class="sec-h">Аватар и видео</div>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-num">01 ★★★</div>
+      <div class="tool-name">Grok (xAI)</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Генерирует talking avatar по фото. Качество лучше чем HeyGen на бесплатном плане. Лимит — 10 сек на клип.</div>
+      <div class="tool-tip">→ Загружай референс-фото в каждой сессии</div>
+      <div class="tool-price">grok.com · бесплатно</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">02 ★★</div>
+      <div class="tool-name">HeyGen</div>
+      <span class="tool-cat cat-paid">Платно</span>
+      <div class="tool-desc">Более длинные клипы аватара, больше настроек голоса. Для масштабирования после первых роликов.</div>
+      <div class="tool-price">heygen.com · от $29/мес</div>
+    </div>
+  </div>
+
+  <div class="sec-h">Сценарий и текст</div>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-num">03 ★★★</div>
+      <div class="tool-name">Claude (Anthropic)</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Пишет сценарии, заголовки, описания, теги. Даёшь тему — получаешь готовый скрипт за 20 минут.</div>
+      <div class="tool-tip">→ Промпты во вкладке 04</div>
+      <div class="tool-price">claude.ai · бесплатно</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">04 ★★</div>
+      <div class="tool-name">ChatGPT</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Генерация картинок для B-roll. 42 изображения в одном стиле за один вечер — реально.</div>
+      <div class="tool-tip">→ Добавляй "1920x1080" в конец промпта</div>
+      <div class="tool-price">chatgpt.com · бесплатно / $20/мес</div>
+    </div>
+  </div>
+
+  <div class="sec-h">Озвучка</div>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-num">05 ★★★</div>
+      <div class="tool-name">ElevenLabs</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Озвучивает текст как живой диктор. Не как робот. Language Override → Russian для правильного произношения.</div>
+      <div class="tool-tip">→ Language Override → Russian обязательно</div>
+      <div class="tool-price">elevenlabs.io · бесплатно / от $5/мес</div>
+    </div>
+  </div>
+
+  <div class="sec-h">Монтаж</div>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-num">06 ★★★</div>
+      <div class="tool-name">CapCut</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Монтаж на Mac, Windows и телефоне. AI-субтитры, музыка, экспорт 1080p. Быстрее Premiere для коротких видео.</div>
+      <div class="tool-tip">→ Мьютируй видео Grok, накладывай озвучку ElevenLabs</div>
+      <div class="tool-price">capcut.com · бесплатно</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">07 ★★</div>
+      <div class="tool-name">Maverick</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Альтернатива CapCut. Автоудаление пауз, автосубтитры бесплатно, умное шумоподавление.</div>
+      <div class="tool-price">trymaverick.com · бесплатно</div>
+    </div>
+  </div>
+
+  <div class="sec-h">Публикация и продвижение</div>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-num">08 ★★★</div>
+      <div class="tool-name">Metricool</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Автопостинг в Instagram, YouTube, TikTok. Загружаешь ролик, ставишь расписание — публикуется само.</div>
+      <div class="tool-price">metricool.com · бесплатно (1 аккаунт)</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">09 ★★★</div>
+      <div class="tool-name">ManyChat</div>
+      <span class="tool-cat cat-free">Бесплатно</span>
+      <div class="tool-desc">Автоответ на комментарии. Человек пишет ГАЙД → бот отправляет ссылку в директ. Собирает базу.</div>
+      <div class="tool-tip">→ Бесплатно до 1000 контактов</div>
+      <div class="tool-price">manychat.com · бесплатно / от $15/мес</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= 03 ПЛАН ======= -->
+<div class="sec" id="plan">
+
+  <div class="callout callout-gold">
+    <strong>Главное правило:</strong> не совершенствовать — публиковать. Первые 10 роликов нужны чтобы алгоритм понял кто ты.
+  </div>
+
+  <div class="sec-h">Неделя 1 — Фундамент</div>
+  <div class="box" style="margin-bottom:20px;">
+    <h4>Что делаешь</h4>
+    <div class="step">
+      <div class="step-n n-gold">1</div>
+      <div class="step-text">Создай Instagram и YouTube аккаунт<em>Название канала = твоя тема. Не меняй потом.</em></div>
+    </div>
+    <div class="step">
+      <div class="step-n n-gold">2</div>
+      <div class="step-text">Сгенерируй аватара в ChatGPT<em>Промпт: мужчина 35-40 лет, белая футболка, серый фон, фото в камеру, 4K</em></div>
+    </div>
+    <div class="step">
+      <div class="step-n n-gold">3</div>
+      <div class="step-text">Сними первый ролик по этому гайду<em>Тема: "Как я запустил канал с помощью AI"</em></div>
+    </div>
+    <div class="step">
+      <div class="step-n n-green">4</div>
+      <div class="step-text">Опубликуй в Instagram и YouTube Shorts<em>Одновременно — больше охват</em></div>
+    </div>
+  </div>
+
+  <div class="sec-h">Недели 2-4 — Контент-машина</div>
+  <div class="box" style="margin-bottom:20px;">
+    <h4>Ритм публикаций</h4>
+    <div class="step">
+      <div class="step-n n-blue">→</div>
+      <div class="step-text">3 ролика в неделю<em>Понедельник, среда, пятница</em></div>
+    </div>
+    <div class="step">
+      <div class="step-n n-blue">→</div>
+      <div class="step-text">CTA в каждом ролике: "Напиши ГАЙД в комментариях"<em>ManyChat автоматически отправляет ссылку в директ</em></div>
+    </div>
+    <div class="step">
+      <div class="step-n n-blue">→</div>
+      <div class="step-text">Дублируй каждый ролик в Telegram<em>Одно видео — две платформы</em></div>
+    </div>
+  </div>
+
+  <div class="sec-h">Темы для первых 12 роликов</div>
+
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Тема</th><th>Хук</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Как запустить YouTube канал с AI</td><td>Я не снял ни одного видео сам</td></tr>
+      <tr><td>02</td><td>Grok vs HeyGen — что лучше бесплатно</td><td>Grok делает аватар лучше HeyGen. Бесплатно.</td></tr>
+      <tr><td>03</td><td>ChatGPT генерирует 42 картинки за вечер</td><td>42 изображения в одном стиле. Один промпт.</td></tr>
+      <tr><td>04</td><td>ElevenLabs — как звучать как диктор</td><td>AI голос который не звучит как робот</td></tr>
+      <tr><td>05</td><td>CapCut монтаж без опыта</td><td>Монтаж ролика за час. Первый раз.</td></tr>
+      <tr><td>06</td><td>ManyChat — автоответы за 20 минут</td><td>Бот собирает базу пока ты спишь</td></tr>
+      <tr><td>07</td><td>Схема AI YouTube канала</td><td>Было 4 часа. Стало 15 минут.</td></tr>
+      <tr><td>08</td><td>ChatGPT для сценариев YouTube</td><td>ChatGPT для контента — это прошлый век</td></tr>
+      <tr><td>09</td><td>Metricool — автопостинг бесплатно</td><td>Ролик публикуется сам. Ты спишь.</td></tr>
+      <tr><td>10</td><td>Как монетизировать AI канал</td><td>200 подписчиков → первые деньги</td></tr>
+      <tr><td>11</td><td>Ken Burns эффект для B-roll</td><td>Статичные картинки выглядят как видео</td></tr>
+      <tr><td>12</td><td>Полный пайплайн за 15 минут</td><td>От идеи до публикации. Таймер.</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- ======= 04 ПРОМПТЫ ======= -->
+<div class="sec" id="prompts">
+
+  <div class="callout callout-blue">
+    Копируй промпты как есть — они проверены. Меняй только текст в <span class="hl-a">[скобках]</span>.
+  </div>
+
+  <div class="sec-h">Промпт для сценария (Claude)</div>
+  <div class="code-block">Напиши сценарий для YouTube Shorts / Instagram Reels.
+
+Тема: [твоя тема]
+Длина: 60 секунд
+Аудитория: русскоязычные 25-40 лет, хотят делать контент с AI
+
+Структура:
+- Хук (0-3 сек): факт или провокация с первой строки
+- Суть (3-50 сек): 3-5 конкретных шагов или инструментов
+- CTA (50-60 сек): "Напиши ГАЙД в комментариях"
+
+Тон: как друг который уже разобрался. Коротко. Без воды.</div>
+
+  <div class="sec-h">Промпт для аватара (Grok)</div>
+  <div class="code-block">This exact person speaking directly to camera.
+He says: "[вставь текст сценария]"
+Close-up portrait, natural head movements, precise lip sync.
+Neutral gray background, studio lighting.
+Vertical 9:16 format. Photorealistic.
+NO subtitles. NO captions. NO text on screen.</div>
+
+  <div class="sec-h">Промпт для картинок (ChatGPT)</div>
+  <div class="code-block">Создай иллюстрацию для YouTube ролика на тему: [тема]
+
+Стиль: [плоский 2D мультфильм / фотореализм / инфографика]
+Цветовая схема: тёмный фон, яркие акценты
+Без текста на картинке
+Формат: 1920x1080
+
+Персонаж: [если нужен] мужчина 35-40 лет, белая футболка</div>
+
+  <div class="sec-h">Промпт для консистентности аватара</div>
+  <div class="code-block">// Загружай это фото в каждой новой сессии Grok:
+
+"This is Alex — my character. Male, approximately 35-38 years old,
+short light-brown hair styled back, green-gray eyes, light stubble,
+warm natural smile, white t-shirt, clean neutral light gray background,
+photorealistic portrait style, soft studio lighting, 4K.
+Remember this exact appearance for all images in this session."</div>
+
+  <div class="sec-h">Промпт для заголовков YouTube (Claude)</div>
+  <div class="code-block">Напиши 10 заголовков для YouTube ролика на тему: [тема]
+
+Требования:
+- До 60 символов
+- Начинается с цифры или провокационного утверждения
+- Без кликбейта без содержания
+- На русском языке
+
+Примеры хороших заголовков:
+- "Grok делает аватар лучше HeyGen. Бесплатно."
+- "42 картинки за вечер. Один промпт."
+- "ChatGPT для контента — это прошлый век"</div>
+
+</div>
+
+<!-- ======= 05 МОНЕТИЗАЦИЯ ======= -->
+<div class="sec" id="monetize">
+
+  <div class="callout callout-gold">
+    <strong>Реалистичный путь:</strong> 200 подписчиков в Telegram → продажа первого гайда. Не нужно ждать 1000 подписчиков на YouTube.
+  </div>
+
+  <div class="sec-h">Воронка от ролика к деньгам</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">Шаг 1</div>
+      <div class="tl-title">Ролик с CTA "напиши ГАЙД"</div>
+      <div class="tl-desc">ManyChat ловит комментарий → отправляет ссылку на Telegram в директ</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 2</div>
+      <div class="tl-title">Telegram канал — бесплатный контент</div>
+      <div class="tl-desc">Закулисье, лайфхаки, инструменты. Прогрев аудитории.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 3 · при 200+ подписчиках</div>
+      <div class="tl-title">Платный гайд / мини-курс</div>
+      <div class="tl-desc">PDF или Notion страница. 500-2000 ₽. Рассылка по базе Telegram.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Шаг 4</div>
+      <div class="tl-title">Подключи оплату</div>
+      <div class="tl-desc">ЮKassa или Тинькофф. ИП + ОКВЭД 85.41. Оферта обязательна.</div>
+    </div>
+  </div>
+
+  <div class="sec-h">Что продавать</div>
+
+  <div class="g2">
+    <div class="box">
+      <h4>Бесплатно (в роликах)</h4>
+      <ul>
+        <li>ЧТО делать — список инструментов</li>
+        <li>Какие инструменты использовать</li>
+        <li>Общая схема процесса</li>
+        <li>Лайфхаки и советы</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Платно (в гайде)</h4>
+      <ul>
+        <li>КАК именно — пошаговые инструкции</li>
+        <li>Готовые промпты для каждого шага</li>
+        <li>Настройки ElevenLabs / Grok</li>
+        <li>Шаблоны сценариев</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    <strong>Лайфхак:</strong> не нужен курс. Первый продукт — PDF на 10 страниц с промптами. Делается за день. Продаётся за 990 ₽. 20 продаж = 20 000 ₽.
+  </div>
+
+  <div class="sec-h">Юридическое — минимум</div>
+  <table class="tbl">
+    <thead><tr><th>Что</th><th>Как</th></tr></thead>
+    <tbody>
+      <tr><td>Форма</td><td>ИП — проще и дешевле ООО</td></tr>
+      <tr><td>ОКВЭД</td><td>85.41 — добавить через nalog.ru онлайн</td></tr>
+      <tr><td>Оплата</td><td>ЮKassa или Тинькофф эквайринг</td></tr>
+      <tr><td>Документы</td><td>Оферта + политика конфиденциальности (шаблоны есть бесплатно)</td></tr>
+      <tr><td>Название продукта</td><td>НЕ "курс обучения" — "информационный продукт" или "гайд"</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+</div><!-- /content -->
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
